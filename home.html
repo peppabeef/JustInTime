@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JustInTime – Right on time, every time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6e9; --navy:#05347e; --ink:#13203a; --muted:#53607a; --line:#d9d9c6; --amber:#f2b300;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand img{height:48px;width:auto;display:block;mix-blend-mode:multiply}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{text-decoration:none;font-weight:500;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-bottom-color:var(--navy);color:var(--navy)}
+
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;border:2px solid var(--navy);transition:background .15s,color .15s}
+.btn:hover{background:transparent;color:var(--navy)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+
+.hero{padding:88px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.04;letter-spacing:-.02em}
+h1{font-size:clamp(2.8rem,6.4vw,5.2rem);font-weight:800}
+.hero p{font-size:1.25rem;color:var(--muted);max-width:30em;margin:24px 0 36px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+
+.clock{width:100%;max-width:400px;justify-self:center}
+.clock svg{width:100%;height:auto;display:block}
+.readout{font-family:var(--head);font-weight:700;color:var(--navy);text-align:center;margin-top:14px;font-size:1.1rem}
+.readout span{color:var(--muted);font-weight:500}
+
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;max-width:14em}
+.lede{color:var(--muted);max-width:36em;margin-top:16px}
+
+.rows{margin-top:48px}
+.row{display:grid;grid-template-columns:260px 1fr auto;gap:32px;align-items:baseline;padding:28px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font-size:1.6rem;font-weight:700}
+.row p{color:var(--muted);max-width:34em}
+.row .eta{font-family:var(--head);font-weight:700;color:var(--navy);white-space:nowrap}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;align-items:stretch}
+.plan{padding:36px 30px;border:1.5px solid var(--navy);border-radius:6px;display:flex;flex-direction:column}
+.plan h3{font-size:1.5rem}
+.price{font-family:var(--head);font-weight:800;font-size:3rem;color:var(--navy);margin:14px 0 4px;letter-spacing:-.03em}
+.price small{font-size:1rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;margin:22px 0 30px;flex:1}
+.plan li{padding:9px 0;border-top:1px solid var(--line)}
+.plan.featured{background:var(--navy);color:#e9eefb}
+.plan.featured h3,.plan.featured .price{color:#fff}
+.plan.featured .price small{color:#b8c6e6}
+.plan.featured li{border-top-color:rgba(255,255,255,.2)}
+.plan.featured .btn{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.plan.featured .btn:hover{background:transparent;color:#fff;border-color:#fff}
+.note{margin-top:20px;color:var(--muted);font-size:.95rem}
+
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about p+p{margin-top:16px}
+.about .copy{color:var(--muted)}
+.about .copy strong{color:var(--ink)}
+
+.cta{background:var(--navy);border-top:none;text-align:center;color:#e9eefb}
+.cta h2{color:#fff;margin:0 auto}
+.cta p{margin:16px auto 32px;color:#b8c6e6}
+.cta .btn{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.cta .btn:hover{background:transparent;color:#fff;border-color:#fff}
+
+footer{padding:32px 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{padding:56px 0 64px}
+  .hero .wrap,.about .wrap{grid-template-columns:1fr;gap:40px}
+  .row{grid-template-columns:1fr;gap:8px}
+  .plans{grid-template-columns:1fr}
+  .bar{height:auto;padding:12px 0;flex-wrap:wrap}
+  nav ul{gap:20px}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="JustInTime home"><img src="justintimelogo.png" alt="JustInTime logo" width="47" height="48"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home" aria-current="page">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Innovating maintenance to maintain your innovation</h1>
+        <p>JustInTime conducts inspection, preventive maintenance, repair & digital calibration tracking to keep your machines up and running!</p>
+        <div class="actions">
+          <a class="btn" href="#pricing">Book a pickup</a>
+          <a class="btn ghost" href="#services">See our services</a>
+        </div>
+      </div>
+      <div class="clock">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Live analog clock showing the current time">
+          <circle cx="100" cy="100" r="94" fill="none" stroke="#05347e" stroke-width="5"/>
+          <g id="ticks" stroke="#05347e" stroke-linecap="round"></g>
+          <line id="hh" x1="100" y1="100" x2="100" y2="56" stroke="#05347e" stroke-width="7" stroke-linecap="round"/>
+          <line id="mh" x1="100" y1="100" x2="100" y2="34" stroke="#05347e" stroke-width="5" stroke-linecap="round"/>
+          <line id="sh" x1="100" y1="112" x2="100" y2="26" stroke="#f2b300" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="6" fill="#05347e"/>
+        </svg>
+        <p class="readout" id="readout" aria-hidden="true">&nbsp;</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple pricing, no surprises</h2>
+      <p class="lede">You see the full price before you confirm. No hidden fees.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>JIT Pass</h3>
+          <div class="price">₱10k <small>per unit per month</small></div>
+          <p>For occasional deliveries and errands.</p>
+          <ul>
+            <li>Inspections</li>
+            <li>Reminders</li>
+          </ul>
+          <a class="btn ghost" href="#about">Book a job</a>
+        </div>
+        <div class="plan featured">
+          <h3>JIT+ Plus</h3>
+          <div class="price">₱20k <small>per unit per month</small></div>
+          <p>For people and small shops who send every week.</p>
+          <ul>
+            <li>Inspections</li>
+            <li>Reminders</li>
+            <li>Preventive Maintenance</li>
+          </ul>
+          <a class="btn" href="#about">Choose Regular</a>
+        </div>
+        <div class="plan">
+          <h3>LeJIT</h3>
+          <div class="price">Custom <small>quote</small></div>
+          <p>For teams with daily or route-based needs.</p>
+          <ul>
+            <li>Inspections</li>
+            <li>Reminders</li>
+            <li>Preventive Maintenance</li>
+            <li>Repairs</li>
+            <li>Partner Lab Calibration</li>
+          </ul>
+          <a class="btn ghost" href="#about">Talk to us</a>
+        </div>
+      </div>
+      <p class="note">Prices shown are sample rates. Final pricing depends on distance and package size.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 JustInTime</span>
+    <span>hello@justintime.example</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg",g=document.getElementById("ticks");
+  for(var i=0;i<12;i++){
+    var l=document.createElementNS(NS,"line"),big=i%3===0;
+    l.setAttribute("x1",100);l.setAttribute("x2",100);
+    l.setAttribute("y1",big?14:16);l.setAttribute("y2",big?30:24);
+    l.setAttribute("stroke-width",big?4:2.5);
+    l.setAttribute("transform","rotate("+i*30+" 100 100)");
+    g.appendChild(l);
+  }
+  var hh=document.getElementById("hh"),mh=document.getElementById("mh"),sh=document.getElementById("sh"),ro=document.getElementById("readout");
+  function tick(){
+    var d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
+    hh.setAttribute("transform","rotate("+h*30+" 100 100)");
+    mh.setAttribute("transform","rotate("+m*6+" 100 100)");
+    sh.setAttribute("transform","rotate("+s*6+" 100 100)");
+    ro.innerHTML="It’s "+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+". <span>Someone is on the way.</span>";
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
