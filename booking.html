@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a service – JustInTime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6e9; --navy:#05347e; --ink:#13203a; --muted:#53607a; --line:#d9d9c6; --amber:#f2b300; --err:#a61b1b;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand img{height:48px;width:auto;display:block;mix-blend-mode:multiply}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{text-decoration:none;font-weight:500;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--navy);color:var(--navy)}
+
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font:600 1.0625rem var(--body);padding:14px 26px;border-radius:999px;border:2px solid var(--navy);cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:transparent;color:var(--navy)}
+
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.04;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,5.6vw,4.4rem);font-weight:800}
+h2{font-size:1.6rem;font-weight:700}
+
+.booking{padding:72px 0 96px}
+.booking .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.intro p{font-size:1.2rem;color:var(--muted);margin:22px 0 40px;max-width:26em}
+.steps{list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:var(--head);font-weight:800;font-size:1.4rem;color:var(--navy);line-height:1.2}
+.steps strong{display:block;color:var(--ink)}
+.steps span{color:var(--muted)}
+
+form{border:1.5px solid var(--navy);border-radius:6px;padding:40px 36px}
+fieldset{border:0;margin:0 0 32px;min-width:0}
+legend{font-family:var(--head);font-weight:700;font-size:1.35rem;color:var(--navy);padding:0 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.opt{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:400 1rem var(--body);color:var(--ink);background:#fff;border:1.5px solid #b9b9a4;border-radius:6px;padding:12px 14px}
+input:hover,select:hover,textarea:hover{border-color:var(--navy)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:1px;border-color:var(--navy)}
+textarea{min-height:110px;resize:vertical}
+input:user-invalid,select:user-invalid{border-color:var(--err)}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer;margin:0}
+.choice span{display:block;padding:13px 14px;border:1.5px solid #b9b9a4;border-radius:6px;background:#fff;font-weight:500}
+.choice input:hover+span{border-color:var(--navy)}
+.choice input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.choice input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+
+.submit{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.95rem}
+.status{display:none;margin-top:24px;padding:18px 20px;background:var(--navy);color:#e9eefb;border-radius:6px}
+.status.show{display:block}
+.status strong{color:#fff;display:block;font-family:var(--head);font-size:1.2rem;margin-bottom:4px}
+.status a{color:var(--amber)}
+
+footer{padding:32px 0;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .booking{padding:48px 0 64px}
+  .booking .wrap{grid-template-columns:1fr;gap:40px}
+  .bar{height:auto;padding:12px 0;flex-wrap:wrap}
+  nav ul{gap:20px}
+  form{padding:28px 20px}
+  .grid,.choices{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="home.html" aria-label="JustInTime home"><img src="justintimelogo.png" alt="JustInTime logo" width="47" height="48"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="home.html#services">Services</a></li>
+        <li><a href="home.html#pricing">Pricing</a></li>
+        <li><a href="home.html#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="booking">
+    <div class="wrap">
+      <div class="intro">
+        <h1>Book a service</h1>
+        <p>Tell us about your machines and when you need us on site. We reply with a confirmed visit schedule.</p>
+        <ol class="steps">
+          <li><div><strong>Send your request</strong><span>Fill in the form with your machines and preferred schedule.</span></div></li>
+          <li><div><strong>We confirm the details</strong><span>Our team contacts you to confirm scope, schedule and pricing.</span></div></li>
+          <li><div><strong>We visit and track</strong><span>We inspect, maintain or repair, and log the results in your calibration tracker.</span></div></li>
+        </ol>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="grid">
+            <div><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+            <div><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" required></div>
+            <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="grid">
+            <div class="full">
+              <label for="plan">Plan</label>
+              <select id="plan" name="plan" required>
+                <option value="">Select a plan</option>
+                <option value="JIT Pass">JIT Pass</option>
+                <option value="JIT+ Plus">JIT+ Plus</option>
+                <option value="LeJIT">LeJIT</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </div>
+            <div class="full">
+              <label id="svcLabel">Services <span class="opt">(choose all that apply)</span></label>
+              <div class="choices" role="group" aria-labelledby="svcLabel">
+                <label class="choice"><input type="checkbox" name="service" value="Inspection"><span>Inspection</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Preventive maintenance"><span>Preventive maintenance</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Repair"><span>Repair</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="Calibration tracking"><span>Calibration tracking</span></label>
+              </div>
+            </div>
+            <div><label for="units">Number of machines</label><input id="units" name="units" type="number" min="1" inputmode="numeric" required></div>
+            <div><label for="machine">Machine type or brand <span class="opt">(optional)</span></label><input id="machine" name="machine" type="text"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>When and where?</legend>
+          <div class="grid">
+            <div><label for="date">Preferred date</label><input id="date" name="date" type="date" required></div>
+            <div>
+              <label for="time">Preferred time</label>
+              <select id="time" name="time" required>
+                <option value="">Select a time</option>
+                <option>Morning (8 AM to 12 PM)</option>
+                <option>Afternoon (1 PM to 5 PM)</option>
+                <option>Any time</option>
+              </select>
+            </div>
+            <div class="full"><label for="address">Site address</label><input id="address" name="address" type="text" autocomplete="street-address" required></div>
+            <div class="full"><label for="notes">Notes <span class="opt">(optional)</span></label><textarea id="notes" name="notes" placeholder="Describe any issue you’ve noticed or access rules we should know about."></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="submit">
+          <button class="btn" type="submit">Send booking request</button>
+          <span class="hint">We reply within one business day.</span>
+        </div>
+
+        <div class="status" id="status" role="status" tabindex="-1"></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 JustInTime</span>
+    <span>contact.us@jit.ph</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var TO="contact.us@jit.ph";
+  var form=document.getElementById("bookingForm"),status=document.getElementById("status");
+
+  // Earliest bookable date is today
+  var d=new Date(),pad=function(n){return String(n).padStart(2,"0")};
+  document.getElementById("date").min=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+
+  // Preselect a plan from a link such as booking.html?plan=jit-plus
+  var map={"jit-pass":"JIT Pass","jit-plus":"JIT+ Plus","lejit":"LeJIT"};
+  var p=new URLSearchParams(location.search).get("plan");
+  if(p&&map[p.toLowerCase()])document.getElementById("plan").value=map[p.toLowerCase()];
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    status.classList.remove("show");
+    if(!form.checkValidity()){form.reportValidity();return;}
+    var services=Array.prototype.map.call(form.querySelectorAll('input[name="service"]:checked'),function(c){return c.value});
+    if(!services.length){
+      status.innerHTML="<strong>Choose at least one service</strong>Select inspection, preventive maintenance, repair or calibration tracking.";
+      status.classList.add("show");status.focus();return;
+    }
+    var f=function(n){return form.elements[n].value.trim()};
+    var lines=[
+      "Name: "+f("name"),"Company: "+f("company"),"Email: "+f("email"),"Phone: "+f("phone"),"",
+      "Plan: "+f("plan"),"Services: "+services.join(", "),
+      "Number of machines: "+f("units"),"Machine type or brand: "+(f("machine")||"-"),"",
+      "Preferred date: "+f("date"),"Preferred time: "+f("time"),"Site address: "+f("address"),"",
+      "Notes: "+(f("notes")||"-")
+    ];
+    var href="mailto:"+TO+"?subject="+encodeURIComponent("Booking request: "+f("company"))+"&body="+encodeURIComponent(lines.join("\n"));
+    status.innerHTML="<strong>Your request is ready to send</strong>Your email app should open with the details filled in. Press send to finish. If nothing opens, email us at <a href=\"mailto:"+TO+"\">"+TO+"</a>.";
+    status.classList.add("show");status.focus();
+    window.location.href=href;
+  });
+})();
+</script>
+</body>
+</html>
