@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard – JustInTime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6e9; --navy:#05347e; --ink:#13203a; --muted:#53607a; --line:#d9d9c6; --amber:#f2b300;
+  --good:#17703a; --good-bg:#dcf1e2; --bad:#b42318; --bad-bg:#fbe0dd;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand img{height:48px;width:auto;display:block;mix-blend-mode:multiply}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{text-decoration:none;font-weight:500;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--navy);color:var(--navy)}
+
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font:600 .95rem var(--body);padding:10px 16px;border-radius:999px;border:2px solid var(--navy);cursor:pointer;text-align:center;line-height:1.25;transition:background .15s,color .15s}
+.btn:hover{background:transparent;color:var(--navy)}
+
+h1{font-family:var(--head);color:var(--navy);line-height:1.04;letter-spacing:-.02em;font-size:clamp(2.6rem,5.6vw,4.4rem);font-weight:800}
+
+.dash{padding:64px 0 96px}
+.dash .wrap{max-width:1320px}
+.dash p.lede{color:var(--muted);font-size:1.2rem;margin:18px 0 40px;max-width:36em}
+
+.table-wrap{overflow:hidden;border:1.5px solid var(--navy);border-radius:6px;background:#fbfbf3}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+caption{position:absolute;left:-9999px}
+th,td{text-align:left;padding:18px 12px;vertical-align:middle;font-size:.97rem;line-height:1.4}
+thead th{font-family:var(--head);font-weight:700;font-size:.95rem;color:#fff;background:var(--navy);letter-spacing:.01em;line-height:1.25}
+tbody th{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--navy)}
+tbody tr+tr th,tbody tr+tr td{border-top:1px solid var(--line)}
+
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--good)}
+.link{color:var(--navy);font-weight:600;text-underline-offset:3px}
+.link:hover{color:var(--ink)}
+
+.risk{display:inline-block;font-family:var(--head);font-weight:800;font-size:1.15rem;padding:4px 14px;border-radius:999px}
+.risk.low{color:var(--good);background:var(--good-bg)}
+.risk.high{color:var(--bad);background:var(--bad-bg)}
+.sr{position:absolute;left:-9999px}
+
+.note{margin-top:18px;color:var(--muted);font-size:.95rem}
+
+footer{padding:32px 0;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  table,tbody,tr,th,td{display:block}
+  thead{position:absolute;left:-9999px}
+  tbody tr{padding:12px 0;border-top:1px solid var(--line)}
+  tbody tr:first-child{border-top:0}
+  tbody tr+tr th,tbody tr+tr td{border-top:0}
+  tbody th{padding:12px 18px 4px}
+  td{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:8px 18px}
+  td::before{content:attr(data-label);font-weight:600;color:var(--muted);font-size:.9rem}
+  td .btn{justify-self:start}
+}
+@media (max-width:860px){
+  .dash{padding:48px 0 64px}
+  .bar{height:auto;padding:12px 0;flex-wrap:wrap}
+  nav ul{gap:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="home.html" aria-label="JustInTime home"><img src="justintimelogo.png" alt="JustInTime logo" width="47" height="48"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="home.html#services">Services</a></li>
+        <li><a href="home.html#pricing">Pricing</a></li>
+        <li><a href="home.html#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="dash">
+    <div class="wrap">
+      <h1>Dashboard</h1>
+      <p class="lede">See the condition of your machines and schedule a service when you need one.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Machine status and maintenance overview</caption>
+          <colgroup>
+            <col style="width:9%"><col style="width:10%"><col style="width:13%"><col style="width:14%"><col style="width:18%"><col style="width:14%"><col style="width:22%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Machine</th>
+              <th scope="col">Status</th>
+              <th scope="col">Last maintenance date</th>
+              <th scope="col">Next scheduled maintenance date</th>
+              <th scope="col">Analytics</th>
+              <th scope="col">Perceived risk of breakdown</th>
+              <th scope="col">Schedule a service now</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Machine 1</th>
+              <td data-label="Status"><span class="status">Working</span></td>
+              <td data-label="Last maintenance date"><time datetime="2026-08-09">August 9, 2026</time></td>
+              <td data-label="Next scheduled maintenance date"><time datetime="2027-02-09">February 9, 2027</time></td>
+              <td data-label="Analytics"><a class="link" href="#">See Real-Time Machine Analytics</a></td>
+              <td data-label="Perceived risk of breakdown"><span class="risk low">8%<span class="sr"> (low risk)</span></span></td>
+              <td data-label="Schedule a service now"><a class="btn" href="booking.html">Schedule a Service Now</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Machine 2</th>
+              <td data-label="Status"><span class="status">Working</span></td>
+              <td data-label="Last maintenance date"><time datetime="2026-08-09">August 9, 2026</time></td>
+              <td data-label="Next scheduled maintenance date"><time datetime="2027-02-09">February 9, 2027</time></td>
+              <td data-label="Analytics"><a class="link" href="#">See Real-Time Machine Analytics</a></td>
+              <td data-label="Perceived risk of breakdown"><span class="risk high">57%<span class="sr"> (high risk)</span></span></td>
+              <td data-label="Schedule a service now"><a class="btn" href="booking.html">Schedule a Service Now</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Machine 3</th>
+              <td data-label="Status"><span class="status">Working</span></td>
+              <td data-label="Last maintenance date"><time datetime="2026-08-09">August 9, 2026</time></td>
+              <td data-label="Next scheduled maintenance date"><time datetime="2027-05-09">May 9, 2027</time></td>
+              <td data-label="Analytics"><a class="link" href="#">See Real-Time Machine Analytics</a></td>
+              <td data-label="Perceived risk of breakdown"><span class="risk low">4%<span class="sr"> (low risk)</span></span></td>
+              <td data-label="Schedule a service now"><a class="btn" href="booking.html">Schedule a Service Now</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Sample data for prototype purposes.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 JustInTime</span>
+    <span>contact.us@jit.ph</span>
+  </div>
+</footer>
+
+</body>
+</html>
